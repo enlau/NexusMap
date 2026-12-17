@@ -1,0 +1,124 @@
+/* Geometry-owned rules. Never override these from a visual theme. */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+#root {
+  min-width: 320px;
+}
+.editor-layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+.editor-stage {
+  flex: 1;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.canvas-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  isolation: isolate;
+}
+.canvas-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+.node-shell {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+}
+.node-card {
+  width: 100%;
+  height: auto;
+  min-height: 72px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+.canvas-overlays {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+.canvas-overlays [data-interactive] {
+  pointer-events: auto;
+}
+/* Pointer gesture ownership and touch-action:none begin in Ticket 2. */
+
+/* Ticket 2: surface gesture ownership and a world-space vector layer. */
+.canvas-viewport {
+  touch-action: none;
+  user-select: none;
+  outline-offset: -3px;
+}
+.edge-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+.node-shell {
+  cursor: grab;
+}
+.node-shell:active {
+  cursor: grabbing;
+}
+.node-shell[data-selected='true'] .node-card {
+  outline: 2px solid var(--nm-focus);
+  outline-offset: 3px;
+}
+.selection-marquee {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  border: 1px solid var(--nm-focus);
+  background: color-mix(in srgb, var(--nm-focus) 8%, transparent);
+}
+.menu-action {
+  display: block;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--nm-text);
+}
+.menu-action:hover,
+.menu-action:focus-visible {
+  background: var(--nm-surface-raised);
+}
+.menu-action:disabled {
+  opacity: 0.4;
+}
+@media (max-width: 400px) {
+  .canvas-toolbar .icon-button {
+    width: 32px;
+  }
+}
+
+/* Intrinsic text layout drives measured world height. Do not use client transforms here. */
+.node-text {
+  display: block;
+  flex-shrink: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}

@@ -1,0 +1,80 @@
+/* Extracted from DESIGN.md. Primitive values stay out of component markup.
+   Typography uses local fallbacks until licensed font files are supplied.
+   Source prose typos, marketing dimensions and conflicting pill prompts are excluded. */
+:root,
+[data-theme='parchment'] {
+  --nm-parchment: #f7f7f4;
+  --nm-bone: #f2f1ed;
+  --nm-linen: #e6e5e0;
+  --nm-stone: #cdcdc9;
+  --nm-mist: #a1a19f;
+  --nm-driftwood: #84847e;
+  --nm-ash: #7a7974;
+  --nm-ink: #26251e;
+  --nm-ember: #f54e00;
+  --nm-amber: #c08532;
+  --nm-forest: #34785c;
+  --nm-verdant: #1f8a65;
+  --nm-crimson: #cf2d56;
+
+  --nm-canvas: var(--nm-parchment);
+  --nm-surface: var(--nm-bone);
+  --nm-surface-raised: var(--nm-linen);
+  --nm-text: var(--nm-ink);
+  --nm-text-muted: #625f57; /* Darkened from the source for readable small labels. */
+  --nm-border: var(--nm-stone);
+  --nm-node-border: var(--nm-ink);
+  --nm-action: var(--nm-ink);
+  --nm-on-action: var(--nm-parchment);
+  --nm-accent: var(--nm-ember);
+  --nm-focus: var(--nm-ink);
+  --nm-edge: var(--nm-ash);
+  --nm-text-selection: #8bc4f8;
+
+  --nm-font-ui:
+    'CursorGothic', Inter, 'Helvetica Neue', ui-sans-serif, system-ui,
+    sans-serif;
+  --nm-font-editorial:
+    'EB Garamond', 'Iowan Old Style', 'Palatino Linotype', ui-serif, Georgia,
+    serif;
+  --nm-font-mono:
+    'berkeleyMono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+  --nm-font-system: system-ui, -apple-system, sans-serif;
+  --nm-font-weight-regular: 400;
+  --nm-font-weight-medium: 500;
+  --nm-text-eyebrow: 12px;
+  --nm-leading-eyebrow: 1.63;
+  --nm-text-body-sm: 14px;
+  --nm-leading-body-sm: 1.5;
+  --nm-tracking-body-sm: 0.14px;
+  --nm-text-heading-sm: 22px;
+  --nm-leading-heading-sm: 1.3;
+  --nm-tracking-heading-sm: -0.11px;
+  --nm-text-heading: 26px;
+  --nm-leading-heading: 1.25;
+  --nm-tracking-heading: -0.312px;
+  --nm-text-heading-lg: 36px;
+  --nm-leading-heading-lg: 1.2;
+  --nm-tracking-heading-lg: -0.72px;
+  --nm-text-display: 72px;
+  --nm-leading-display: 1.1;
+  --nm-tracking-display: -2.16px;
+
+  /* Names are literal pixels; Tailwind's numeric spacing still uses a 4px base. */
+  --nm-space-4: 4px;
+  --nm-space-8: 8px;
+  --nm-space-12: 12px;
+  --nm-space-16: 16px;
+  --nm-space-20: 20px;
+  --nm-space-24: 24px;
+  --nm-space-32: 32px;
+  --nm-space-48: 48px;
+  --nm-space-56: 56px;
+  --nm-space-64: 64px;
+  --nm-radius-control: 4px;
+  --nm-radius-node: 4px;
+  --nm-radius-panel: 8px;
+  --nm-shadow-panel: 0 8px 24px rgb(38 37 30 / 0.12);
+  --nm-shadow-subtle: 0 0 0 2px rgb(235 234 229);
+}

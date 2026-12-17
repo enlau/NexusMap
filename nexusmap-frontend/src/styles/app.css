@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './theme.css';
+@import './canvas-mechanics.css';
+
+@layer base {
+  :root {
+    font-family: var(--nm-font-ui);
+    color: var(--nm-text);
+    background: var(--nm-canvas);
+    color-scheme: light;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: 'ss08', 'ss09', 'tnum';
+  }
+  body {
+    margin: 0;
+  }
+  button,
+  a,
+  summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--nm-focus);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--nm-text-selection);
+    color: var(--nm-text);
+  }
+}
+
+@layer components {
+  .chrome-panel {
+    background: var(--nm-surface);
+    border: 1px solid var(--nm-border);
+    border-radius: var(--nm-radius-control);
+  }
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--nm-radius-control);
+  }
+  .icon-button:disabled {
+    color: var(--nm-text-muted);
+    opacity: 0.45;
+  }
+  .icon-button:not(:disabled):hover {
+    background: var(--nm-surface-raised);
+  }
+  .canvas-paper {
+    background-color: var(--nm-canvas);
+  }
+  .node-card {
+    border: 1px solid var(--nm-node-border);
+    background: var(--nm-surface);
+    color: var(--nm-text);
+    border-radius: var(--nm-radius-node);
+  }
+}
+
+/* Color skin only. Card size, border width, and world transforms stay geometry-owned. */
+@layer components {
+  .node-card-themed {
+    background: var(--nm-node-background);
+    color: var(--nm-node-foreground);
+  }
+  .node-color-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+  }
+}
